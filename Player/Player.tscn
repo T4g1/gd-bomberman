@@ -1,34 +1,34 @@
 [gd_scene load_steps=32 format=2]
 
 [ext_resource path="res://Player/Player.gd" type="Script" id=1]
-[ext_resource path="res://Player/left/0.png" type="Texture" id=2]
-[ext_resource path="res://Player/left/1.png" type="Texture" id=3]
-[ext_resource path="res://Player/left/2.png" type="Texture" id=4]
-[ext_resource path="res://Player/left/3.png" type="Texture" id=5]
-[ext_resource path="res://Player/left/4.png" type="Texture" id=6]
-[ext_resource path="res://Player/right/0.png" type="Texture" id=7]
-[ext_resource path="res://Player/right/1.png" type="Texture" id=8]
-[ext_resource path="res://Player/right/2.png" type="Texture" id=9]
-[ext_resource path="res://Player/right/3.png" type="Texture" id=10]
-[ext_resource path="res://Player/right/4.png" type="Texture" id=11]
-[ext_resource path="res://Player/up/0.png" type="Texture" id=12]
-[ext_resource path="res://Player/up/1.png" type="Texture" id=13]
-[ext_resource path="res://Player/up/3.png" type="Texture" id=14]
-[ext_resource path="res://Player/up/4.png" type="Texture" id=15]
-[ext_resource path="res://Player/down/2.png" type="Texture" id=16]
-[ext_resource path="res://Player/down/0.png" type="Texture" id=17]
-[ext_resource path="res://Player/down/1.png" type="Texture" id=18]
-[ext_resource path="res://Player/down/3.png" type="Texture" id=19]
-[ext_resource path="res://Player/down/4.png" type="Texture" id=20]
-[ext_resource path="res://Player/win/0.png" type="Texture" id=21]
-[ext_resource path="res://Player/die/0.png" type="Texture" id=22]
-[ext_resource path="res://Player/die/1.png" type="Texture" id=23]
-[ext_resource path="res://Player/die/2.png" type="Texture" id=24]
-[ext_resource path="res://Player/die/3.png" type="Texture" id=25]
-[ext_resource path="res://Player/die/4.png" type="Texture" id=26]
-[ext_resource path="res://Player/die/5.png" type="Texture" id=27]
-[ext_resource path="res://Player/die/6.png" type="Texture" id=28]
-[ext_resource path="res://Player/up/2.png" type="Texture" id=29]
+[ext_resource path="res://Player/left/0.png" type="Texture2D" id=2]
+[ext_resource path="res://Player/left/1.png" type="Texture2D" id=3]
+[ext_resource path="res://Player/left/2.png" type="Texture2D" id=4]
+[ext_resource path="res://Player/left/3.png" type="Texture2D" id=5]
+[ext_resource path="res://Player/left/4.png" type="Texture2D" id=6]
+[ext_resource path="res://Player/right/0.png" type="Texture2D" id=7]
+[ext_resource path="res://Player/right/1.png" type="Texture2D" id=8]
+[ext_resource path="res://Player/right/2.png" type="Texture2D" id=9]
+[ext_resource path="res://Player/right/3.png" type="Texture2D" id=10]
+[ext_resource path="res://Player/right/4.png" type="Texture2D" id=11]
+[ext_resource path="res://Player/up/0.png" type="Texture2D" id=12]
+[ext_resource path="res://Player/up/1.png" type="Texture2D" id=13]
+[ext_resource path="res://Player/up/3.png" type="Texture2D" id=14]
+[ext_resource path="res://Player/up/4.png" type="Texture2D" id=15]
+[ext_resource path="res://Player/down/2.png" type="Texture2D" id=16]
+[ext_resource path="res://Player/down/0.png" type="Texture2D" id=17]
+[ext_resource path="res://Player/down/1.png" type="Texture2D" id=18]
+[ext_resource path="res://Player/down/3.png" type="Texture2D" id=19]
+[ext_resource path="res://Player/down/4.png" type="Texture2D" id=20]
+[ext_resource path="res://Player/win/0.png" type="Texture2D" id=21]
+[ext_resource path="res://Player/die/0.png" type="Texture2D" id=22]
+[ext_resource path="res://Player/die/1.png" type="Texture2D" id=23]
+[ext_resource path="res://Player/die/2.png" type="Texture2D" id=24]
+[ext_resource path="res://Player/die/3.png" type="Texture2D" id=25]
+[ext_resource path="res://Player/die/4.png" type="Texture2D" id=26]
+[ext_resource path="res://Player/die/5.png" type="Texture2D" id=27]
+[ext_resource path="res://Player/die/6.png" type="Texture2D" id=28]
+[ext_resource path="res://Player/up/2.png" type="Texture2D" id=29]
 
 [sub_resource type="SpriteFrames" id=1]
 
@@ -89,7 +89,7 @@ animations = [ {
 custom_solver_bias = 0.0
 radius = 6.0
 
-[node name="Player" type="KinematicBody2D" groups=[
+[node name="Player" type="CharacterBody2D" groups=[
 "Player",
 "Destroyable",
 ]]
@@ -99,41 +99,41 @@ collision_mask = 63
 collision/safe_margin = 0.08
 motion/sync_to_physics = false
 script = ExtResource( 1 )
-_sections_unfolded = [ "Collision", "Motion", "Transform", "Z Index", "frames" ]
+_sections_unfolded = [ "Collision", "Motion", "Transform3D", "Z Index", "frames" ]
 speed = 75
 max_bomb_count = 1
 power = 2
 slow_speed = 40
 can_kick = false
 
-[node name="AnimatedSprite" type="AnimatedSprite" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2( 0, -8.5 )
 scale = Vector2( 0.9, 0.9 )
 frames = SubResource( 1 )
 animation = "idle_down"
 playing = true
-_sections_unfolded = [ "Transform", "frames" ]
+_sections_unfolded = [ "Transform3D", "frames" ]
 
 [node name="Camera2D" type="Camera2D" parent="."]
 anchor_mode = 1
-rotating = false
-current = true
-zoom = Vector2( 1, 1 )
+ignore_rotation = true # reversed "rotating" for Camera2D
+top_level = true
+zoom = Vector2( 3, 3 )
 limit_left = -10000000
 limit_top = -10000000
 limit_right = 10000000
 limit_bottom = 10000000
 limit_smoothed = false
-drag_margin_h_enabled = true
-drag_margin_v_enabled = true
-smoothing_enabled = false
-smoothing_speed = 5.0
-offset_v = 0.0
-offset_h = 0.0
-drag_margin_left = 0.1
-drag_margin_top = 0.1
-drag_margin_right = 0.1
-drag_margin_bottom = 0.1
+drag_horizontal_enabled = false
+drag_vertical_enabled = false
+position_smoothing_enabled = false
+position_smoothing_speed = 5.0
+drag_vertical_offset = 0.0
+drag_horizontal_offset = 0.0
+drag_left_margin = 0.1
+drag_top_margin = 0.1
+drag_right_margin = 0.1
+drag_bottom_margin = 0.1
 editor_draw_screen = true
 editor_draw_limits = false
 editor_draw_drag_margin = false
@@ -142,6 +142,6 @@ _sections_unfolded = [ "Drag Margin" ]
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2( 4.47035e-08, 0 )
 shape = SubResource( 2 )
-_sections_unfolded = [ "Transform" ]
+_sections_unfolded = [ "Transform3D" ]
 
-[connection signal="animation_finished" from="AnimatedSprite" to="." method="_on_animation_finished"]
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animation_finished"]

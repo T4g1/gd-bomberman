@@ -1,12 +1,12 @@
-extends KinematicBody2D
+extends CharacterBody2D
 var Bomb = load("res://Bomb/Bomb.tscn")
 
 
 # Moving speed of the player
-export (int, 1, 5000) var speed = 75
+@export var speed = 75 # (int, 1, 5000)
 
-export (int, 1, 500) var max_bomb_count = 1
-export (int, 1, 500) var power = 2
+@export var max_bomb_count = 1 # (int, 1, 500)
+@export var power = 2 # (int, 1, 500)
 
 enum SICKNESS {
     NONE,
@@ -17,14 +17,13 @@ enum SICKNESS {
 }
 
 var screensize
-var velocity = Vector2()
 var alive = true
-var controlable = true setget set_controlable
+var controlable = true: set = set_controlable
 var sickness = SICKNESS.NONE
 
-export (int, 1, 500) var slow_speed = 40
+@export var slow_speed = 40 # (int, 1, 500)
 
-export (bool) var can_kick = false
+@export var can_kick: bool = false
 
 
 func _ready():
@@ -36,20 +35,20 @@ func _process(delta):
 
 
 func _physics_process(delta):
-    if velocity.length() == 0 or !alive or !controlable:
+    if !alive or !controlable:
+        return
+    update_velocity()
+    if velocity.is_zero_approx():
         return
 
-    var movement_left = move_and_slide(velocity)
-    for i in range(get_slide_count()):
-        var collider = get_slide_collision(i).collider
+    move_and_slide()
+    for i in range(get_slide_collision_count()):
+        var collider = get_slide_collision(i).get_collider()
         if collider is Node:
             collide(collider)
 
 
-func _input(event):
-    if !controlable or !alive:
-        return
-
+func update_velocity():
     velocity = Vector2()
     if Input.is_action_pressed("ui_right"):
         velocity.x += 1
@@ -68,6 +67,10 @@ func _input(event):
     if sickness == SICKNESS.INVERSED:
         velocity *= -1
 
+
+func _input(event):
+    if !controlable or !alive:
+        return
     if event.is_action_pressed("ui_action") or sickness == SICKNESS.SPAM:
         spawn_bomb()
 
@@ -85,7 +88,7 @@ func _on_animation_finished():
 func set_controlable(value):
     controlable = value
 
-    $AnimatedSprite.stop()
+    $AnimatedSprite2D.stop()
 
 
 func collide(collider):
@@ -119,7 +122,7 @@ func destroy(destroyer):
 
 
 func die():
-    var sprite = $AnimatedSprite
+    var sprite = $AnimatedSprite2D
     sprite.animation = "die"
     sprite.play()
 
@@ -129,11 +132,11 @@ func die():
 
 
 func animate():
-    if !has_node("AnimatedSprite") or !alive or !controlable:
+    if !has_node("AnimatedSprite2D") or !alive or !controlable:
         return
 
     # animation
-    var sprite = $AnimatedSprite
+    var sprite = $AnimatedSprite2D
 
     if velocity.length() > 0:
         if velocity.x > 0:
@@ -172,7 +175,7 @@ func spawn_bomb():
     if bomb_count >= max_bomb_count:
         return
 
-    var bomb = Bomb.instance()
+    var bomb = Bomb.instantiate()
 
     bomb.position = get_level_position() * 16
 
@@ -183,7 +186,7 @@ func spawn_bomb():
 
     var current_scene = get_tree().get_current_scene()
     current_scene.add_child(bomb)
-    bomb.set_owner(self)
+    bomb.set_owner(current_scene)
     bomb.add_to_group("player_bomb")
 
 

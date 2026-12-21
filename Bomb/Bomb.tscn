@@ -1,12 +1,12 @@
 [gd_scene load_steps=11 format=2]
 
 [ext_resource path="res://Bomb/Bomb.gd" type="Script" id=1]
-[ext_resource path="res://Bomb/idle_small/0.png" type="Texture" id=2]
-[ext_resource path="res://Bomb/idle_small/1.png" type="Texture" id=3]
-[ext_resource path="res://Bomb/idle_small/2.png" type="Texture" id=4]
-[ext_resource path="res://Bomb/idle_big/0.png" type="Texture" id=5]
-[ext_resource path="res://Bomb/idle_big/1.png" type="Texture" id=6]
-[ext_resource path="res://Bomb/idle_big/2.png" type="Texture" id=7]
+[ext_resource path="res://Bomb/idle_small/0.png" type="Texture2D" id=2]
+[ext_resource path="res://Bomb/idle_small/1.png" type="Texture2D" id=3]
+[ext_resource path="res://Bomb/idle_small/2.png" type="Texture2D" id=4]
+[ext_resource path="res://Bomb/idle_big/0.png" type="Texture2D" id=5]
+[ext_resource path="res://Bomb/idle_big/1.png" type="Texture2D" id=6]
+[ext_resource path="res://Bomb/idle_big/2.png" type="Texture2D" id=7]
 
 [sub_resource type="SpriteFrames" id=1]
 
@@ -32,7 +32,7 @@ radius = 7.0
 custom_solver_bias = 0.0
 extents = Vector2( 7, 7 )
 
-[node name="Bomb" type="KinematicBody2D" groups=[
+[node name="Bomb" type="CharacterBody2D" groups=[
 "Destroyable",
 "Bomb",
 ]]
@@ -42,26 +42,26 @@ collision_mask = 0
 collision/safe_margin = 0.08
 motion/sync_to_physics = false
 script = ExtResource( 1 )
-_sections_unfolded = [ "Collision", "Material", "Motion", "Pickable", "Transform" ]
+_sections_unfolded = [ "Collision", "Material", "Motion", "Pickable", "Transform3D" ]
 chrono = 5
 speed = 150
 
-[node name="AnimatedSprite" type="AnimatedSprite" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2( 0, -5 )
 frames = SubResource( 1 )
 animation = "idle_small"
 frame = 2
 playing = true
-_sections_unfolded = [ "Transform", "frames" ]
+_sections_unfolded = [ "Transform3D", "frames" ]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource( 2 )
 disabled = true
-_sections_unfolded = [ "Transform" ]
+_sections_unfolded = [ "Transform3D" ]
 
 [node name="Area2D" type="Area2D" parent="."]
 input_pickable = true
-gravity_vec = Vector2( 0, 1 )
+gravity_direction = Vector2( 0, 1 )
 gravity = 98.0
 linear_damp = 0.1
 angular_damp = 1.0

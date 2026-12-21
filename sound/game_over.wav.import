@@ -1,13 +1,14 @@
 [remap]
 
 importer="wav"
-type="AudioStreamSample"
-path="res://.import/game_over.wav-6cd4c116a462c3057e2840c9d3e5689f.sample"
+type="AudioStreamWAV"
+uid="uid://hyl7d78bi75t"
+path="res://.godot/imported/game_over.wav-6cd4c116a462c3057e2840c9d3e5689f.sample"
 
 [deps]
 
 source_file="res://sound/game_over.wav"
-dest_files=[ "res://.import/game_over.wav-6cd4c116a462c3057e2840c9d3e5689f.sample" ]
+dest_files=["res://.godot/imported/game_over.wav-6cd4c116a462c3057e2840c9d3e5689f.sample"]
 
 [params]
 
@@ -17,5 +18,7 @@ force/max_rate=false
 force/max_rate_hz=44100
 edit/trim=true
 edit/normalize=true
-edit/loop=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
 compress/mode=0

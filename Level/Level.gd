@@ -6,11 +6,11 @@ var GameOver = load("res://UI/GameOver.tscn")
 
 
 # Level size
-export (int, 5, 50) var width = 10          # Width of the level
-export (int, 5, 50) var height = 10         # Height of the level
+@export var width = 10          # Width of the level # (int, 5, 50)
+@export var height = 10         # Height of the level # (int, 5, 50)
 
-export (int, 0, 100) var free_space = 5     # Amount of free space in percentage
-export (int, 0, 100) var enemy_rate = 50    # Amount of enemy in percentage
+@export var free_space = 5     # Amount of free space in percentage # (int, 0, 100)
+@export var enemy_rate = 50    # Amount of enemy in percentage # (int, 0, 100)
 
 
 func _ready():
@@ -24,16 +24,17 @@ func _process(delta):
 
 
 func game_over():
-    if $GameOver:
+    if has_node("GameOver"):
         return
 
     $Player.controlable = false
 
+    $Camera2D.enabled = true
     $Camera2D.make_current()
 
     $AudioStreamPlayer.stop()
 
-    add_child(GameOver.instance())
+    add_child(GameOver.instantiate())
 
 
 func clear_level():
@@ -59,10 +60,14 @@ func generate_level(value):
     """
     clear_level()
 
+    var enemy_spawned := false
     for x in range(width):
         for y in range(height):
             var destroyable = false
 
+            if not enemy_spawned and x == width - 2 and y == height - 2:
+                spawn(Enemy, Vector2(x, y) * 16)
+                continue
             if x == 0 or x == width - 1:
                 pass
             elif y == 0 or y == height - 1:
@@ -84,6 +89,7 @@ func generate_level(value):
                 # Stay free my dear
                 if randi() % 100 < free_space:
                     if randi() % 100 < enemy_rate:
+                        enemy_spawned = true
                         spawn(Enemy, Vector2(x, y) * 16)
                     continue
 
@@ -92,10 +98,13 @@ func generate_level(value):
 
     # Spawn player
     var player = spawn(Player, Vector2(1, 1) * 16)
+    var camera = player.get_node("Camera2D")
+    camera.position = Vector2(width - 1, height - 1) * 8
+    camera.make_current()
 
 
 func spawn(type, position):
-    var instance = type.instance()
+    var instance = type.instantiate()
     instance.position = position
 
     add_child(instance)
