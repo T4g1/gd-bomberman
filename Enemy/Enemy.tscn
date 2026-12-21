@@ -1,24 +1,24 @@
 [gd_scene load_steps=22 format=2]
 
 [ext_resource path="res://Enemy/Enemy.gd" type="Script" id=1]
-[ext_resource path="res://Enemy/up/0.png" type="Texture" id=2]
-[ext_resource path="res://Enemy/down/0.png" type="Texture" id=3]
-[ext_resource path="res://Enemy/left/0.png" type="Texture" id=4]
-[ext_resource path="res://Enemy/down/1.png" type="Texture" id=5]
-[ext_resource path="res://Enemy/down/2.png" type="Texture" id=6]
-[ext_resource path="res://Enemy/die/0.png" type="Texture" id=7]
-[ext_resource path="res://Enemy/die/3.png" type="Texture" id=8]
-[ext_resource path="res://Enemy/die/1.png" type="Texture" id=9]
-[ext_resource path="res://Enemy/die/4.png" type="Texture" id=10]
-[ext_resource path="res://Enemy/die/2.png" type="Texture" id=11]
-[ext_resource path="res://Enemy/die/5.png" type="Texture" id=12]
-[ext_resource path="res://Enemy/right/0.png" type="Texture" id=13]
-[ext_resource path="res://Enemy/right/1.png" type="Texture" id=14]
-[ext_resource path="res://Enemy/right/2.png" type="Texture" id=15]
-[ext_resource path="res://Enemy/left/1.png" type="Texture" id=16]
-[ext_resource path="res://Enemy/left/2.png" type="Texture" id=17]
-[ext_resource path="res://Enemy/up/1.png" type="Texture" id=18]
-[ext_resource path="res://Enemy/up/2.png" type="Texture" id=19]
+[ext_resource path="res://Enemy/up/0.png" type="Texture2D" id=2]
+[ext_resource path="res://Enemy/down/0.png" type="Texture2D" id=3]
+[ext_resource path="res://Enemy/left/0.png" type="Texture2D" id=4]
+[ext_resource path="res://Enemy/down/1.png" type="Texture2D" id=5]
+[ext_resource path="res://Enemy/down/2.png" type="Texture2D" id=6]
+[ext_resource path="res://Enemy/die/0.png" type="Texture2D" id=7]
+[ext_resource path="res://Enemy/die/3.png" type="Texture2D" id=8]
+[ext_resource path="res://Enemy/die/1.png" type="Texture2D" id=9]
+[ext_resource path="res://Enemy/die/4.png" type="Texture2D" id=10]
+[ext_resource path="res://Enemy/die/2.png" type="Texture2D" id=11]
+[ext_resource path="res://Enemy/die/5.png" type="Texture2D" id=12]
+[ext_resource path="res://Enemy/right/0.png" type="Texture2D" id=13]
+[ext_resource path="res://Enemy/right/1.png" type="Texture2D" id=14]
+[ext_resource path="res://Enemy/right/2.png" type="Texture2D" id=15]
+[ext_resource path="res://Enemy/left/1.png" type="Texture2D" id=16]
+[ext_resource path="res://Enemy/left/2.png" type="Texture2D" id=17]
+[ext_resource path="res://Enemy/up/1.png" type="Texture2D" id=18]
+[ext_resource path="res://Enemy/up/2.png" type="Texture2D" id=19]
 
 [sub_resource type="SpriteFrames" id=1]
 
@@ -75,7 +75,7 @@ custom_solver_bias = 0.0
 radius = 5.55999
 height = 3.28
 
-[node name="Enemy" type="KinematicBody2D" groups=[
+[node name="Enemy" type="CharacterBody2D" groups=[
 "Destroyable",
 "Enemy",
 ]]
@@ -85,17 +85,17 @@ collision_mask = 23
 collision/safe_margin = 0.08
 motion/sync_to_physics = false
 script = ExtResource( 1 )
-_sections_unfolded = [ "Collision", "Transform" ]
+_sections_unfolded = [ "Collision", "Transform3D" ]
 speed = null
 
-[node name="AnimatedSprite" type="AnimatedSprite" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 scale = Vector2( 0.8, 0.8 )
 frames = SubResource( 1 )
 animation = "idle_down"
 playing = true
-_sections_unfolded = [ "Transform" ]
+_sections_unfolded = [ "Transform3D" ]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource( 2 )
-_sections_unfolded = [ "Transform", "shape" ]
+_sections_unfolded = [ "Transform3D", "shape" ]
 

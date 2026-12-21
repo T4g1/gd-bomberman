@@ -1,6 +1,8 @@
 # Bomberman
 
-Simple Bomberman implementation using Godot game engine
+Simple Bomberman implementation using Godot 4.8.
+
+Import `project.godot` in the editor and press F5 to play.
 
 ![Preview](/doc/preview.png)
 

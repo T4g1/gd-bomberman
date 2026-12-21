@@ -1,4 +1,4 @@
-tool
+@tool
 extends Area2D
 
 
@@ -19,7 +19,7 @@ var L_PROBABILITY = [
     35
 ]
 
-export (String) var bonus_type = "bomb" setget set_bonus_type
+@export var bonus_type: String = "bomb": set = set_bonus_type
 
 
 func get_random():
@@ -40,8 +40,8 @@ func get_random():
 
 
 func set_bonus_type(value):
-    if has_node("AnimatedSprite"):
-        var sprite = $AnimatedSprite
+    if has_node("AnimatedSprite2D"):
+        var sprite = $AnimatedSprite2D
 
         if value in L_BONUS_TYPE:
             bonus_type = value

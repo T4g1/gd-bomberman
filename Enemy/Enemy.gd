@@ -1,11 +1,10 @@
-extends KinematicBody2D
+extends CharacterBody2D
 
 
 # Moving speed of the enemy
-export (int) var speed
+@export var speed: int
 
 var screensize
-var velocity = Vector2(0, 0)
 
 
 func _ready():
@@ -16,7 +15,7 @@ func _process(delta):
     var velocity = Vector2()
     # TODO: AI for enemy
 
-    var sprite = $AnimatedSprite
+    var sprite = $AnimatedSprite2D
 
     if velocity.length() > 0:
         if velocity.x > 0:

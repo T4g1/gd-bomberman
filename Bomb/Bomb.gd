@@ -1,4 +1,4 @@
-extends KinematicBody2D
+extends CharacterBody2D
 var Splosion = load("res://Splosion/Splosion.tscn")
 
 
@@ -14,21 +14,20 @@ var V = 3
 var V_END = 4
 
 # How many tiles will the explosion span accross
-export (int, 1, 5000) var chrono = 5
+@export var chrono = 5 # (int, 1, 5000)
 var power
 var timer
 
-export (int, 1, 5000) var speed = 150
+@export var speed = 150 # (int, 1, 5000)
 
 # List self created explosions
 var l_splosion = []
 
-var velocity = Vector2(0, 0)
 
 
 func _ready():
     timer = Timer.new()
-    timer.connect("timeout", self, "_on_explode")
+    timer.connect("timeout", Callable(self, "_on_explode"))
     timer.set_wait_time(chrono)
 
     add_child(timer)
@@ -39,13 +38,13 @@ func _physics_process(delta):
     if velocity.length() == 0:
         return
 
-    var movement_left = move_and_slide(velocity)
-    if get_slide_count():
+    move_and_slide()
+    if get_slide_collision_count():
         velocity = Vector2(0, 0)
 
 
 func add_splosion(position, direction, is_end):
-    var splosion = Splosion.instance()
+    var splosion = Splosion.instantiate()
     splosion.position = position
     splosion.set_direction(direction, is_end)
 
@@ -66,6 +65,8 @@ func get_level_position():
 
 
 func _on_explode():
+    if is_queued_for_deletion():
+        return
     var space_state = get_world_2d().direct_space_state
     var base_position = get_level_position()
 
@@ -95,12 +96,9 @@ func _on_explode():
                 base_position.y + (direction.y * (i + 1))
             ) * 16
 
-            var result = space_state.intersect_ray(
-                from,
-                to,
-                l_splosion,
-                SPLOSION_MASK
-            )
+            var query = PhysicsRayQueryParameters2D.create(from, to, SPLOSION_MASK)
+            query.exclude = l_splosion.map(func(area): return area.get_rid())
+            var result = space_state.intersect_ray(query)
 
             if result and result.collider:
                 var collider = result.collider
@@ -125,11 +123,11 @@ func _on_explode():
 
 func _on_body_exited(body):
     if body.is_in_group("Player"):
-        $CollisionShape2D.disabled = false
+        $CollisionShape2D.set_deferred("disabled", false)
 
 
 func destroy(destroyer):
-    _on_explode()
+    _on_explode.call_deferred()
 
 
 func kick(direction):

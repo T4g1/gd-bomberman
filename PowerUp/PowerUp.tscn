@@ -1,18 +1,18 @@
 [gd_scene load_steps=16 format=2]
 
 [ext_resource path="res://PowerUp/PowerUp.gd" type="Script" id=1]
-[ext_resource path="res://PowerUp/speed/0-speed.png" type="Texture" id=2]
-[ext_resource path="res://PowerUp/speed/1-speed.png" type="Texture" id=3]
-[ext_resource path="res://PowerUp/sick/0-sick.png" type="Texture" id=4]
-[ext_resource path="res://PowerUp/sick/1-sick.png" type="Texture" id=5]
-[ext_resource path="res://PowerUp/bomb/0-bomb.png" type="Texture" id=6]
-[ext_resource path="res://PowerUp/bomb/1-bomb.png" type="Texture" id=7]
-[ext_resource path="res://PowerUp/power/0-power.png" type="Texture" id=8]
-[ext_resource path="res://PowerUp/power/1-power.png" type="Texture" id=9]
-[ext_resource path="res://PowerUp/punch/0-punch.png" type="Texture" id=10]
-[ext_resource path="res://PowerUp/punch/1-punch.png" type="Texture" id=11]
-[ext_resource path="res://PowerUp/kick/0-kick.png" type="Texture" id=12]
-[ext_resource path="res://PowerUp/kick/1-kick.png" type="Texture" id=13]
+[ext_resource path="res://PowerUp/speed/0-speed.png" type="Texture2D" id=2]
+[ext_resource path="res://PowerUp/speed/1-speed.png" type="Texture2D" id=3]
+[ext_resource path="res://PowerUp/sick/0-sick.png" type="Texture2D" id=4]
+[ext_resource path="res://PowerUp/sick/1-sick.png" type="Texture2D" id=5]
+[ext_resource path="res://PowerUp/bomb/0-bomb.png" type="Texture2D" id=6]
+[ext_resource path="res://PowerUp/bomb/1-bomb.png" type="Texture2D" id=7]
+[ext_resource path="res://PowerUp/power/0-power.png" type="Texture2D" id=8]
+[ext_resource path="res://PowerUp/power/1-power.png" type="Texture2D" id=9]
+[ext_resource path="res://PowerUp/punch/0-punch.png" type="Texture2D" id=10]
+[ext_resource path="res://PowerUp/punch/1-punch.png" type="Texture2D" id=11]
+[ext_resource path="res://PowerUp/kick/0-kick.png" type="Texture2D" id=12]
+[ext_resource path="res://PowerUp/kick/1-kick.png" type="Texture2D" id=13]
 
 [sub_resource type="SpriteFrames" id=1]
 
@@ -57,7 +57,7 @@ extents = Vector2( 7.5, 7.5 )
 "Destroyable",
 ]]
 input_pickable = true
-gravity_vec = Vector2( 0, 1 )
+gravity_direction = Vector2( 0, 1 )
 gravity = 98.0
 linear_damp = 0.1
 angular_damp = 1.0
@@ -69,7 +69,7 @@ script = ExtResource( 1 )
 _sections_unfolded = [ "Collision", "Pickable" ]
 bonus_type = "bomb"
 
-[node name="AnimatedSprite" type="AnimatedSprite" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 frames = SubResource( 1 )
 animation = "bomb"
 playing = true

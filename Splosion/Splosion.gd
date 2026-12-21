@@ -6,10 +6,10 @@ var VERTICAL = Vector2(0, 1)
 
 
 func set_direction(direction, is_end):
-    if !has_node("AnimatedSprite"):
+    if !has_node("AnimatedSprite2D"):
         return
 
-    var sprite = $AnimatedSprite
+    var sprite = $AnimatedSprite2D
     sprite.flip_h = false
     sprite.flip_v = false
 
